@@ -1,0 +1,24 @@
+{
+  "name": "@games/roulette",
+  "version": "1.0.0",
+  "description": "Drop-in European roulette game module (React).",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./engine": "./src/engine.js"
+  },
+  "files": ["src"],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build:demo": "esbuild demo/main.jsx --bundle --outfile=demo/bundle.js --jsx=automatic --loader:.js=jsx"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
