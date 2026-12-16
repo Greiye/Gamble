@@ -1,5 +1,7 @@
 # gamble
 
+[![CI](https://github.com/Greiye/Gamble/actions/workflows/ci.yml/badge.svg)](https://github.com/Greiye/Gamble/actions/workflows/ci.yml)
+
 Drop-in European roulette ("Table Stakes") as a React module. Fills its parent container.
 
 ## Install
@@ -47,3 +49,25 @@ npm run dev     # demo app at http://localhost:5173 (?ms=400 for fast spins)
 npm run build   # library build -> dist/index.js, dist/engine.js (React external)
 npm test        # engine tests: EV = -1/37 for every bet type, wheel alignment, settlement
 ```
+
+## Development
+
+```bash
+npm install
+npm run dev     # demo app
+npm test        # engine + strategies tests (node:test)
+npm run build   # library build in dist/
+```
+
+CI (GitHub Actions) runs install, tests, the library build and an export smoke check on every push to `main` and every pull request.
+
+## Releases
+
+Versions are cut by tag. Bump `version` in `package.json`, commit, then:
+
+```bash
+git tag v1.0.1 && git push origin v1.0.1
+```
+
+The Release workflow checks the tag matches `package.json`, runs tests and the build, and attaches an `npm pack` tarball to a GitHub release. Install a pinned version with `npm install github:Greiye/Gamble#v1.0.1`.
+
