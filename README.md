@@ -1,11 +1,11 @@
-# @games/roulette
+# gamble
 
 Drop-in European roulette ("Table Stakes") as a React module. Fills its parent container.
 
 ## Use
 
 ```jsx
-import Roulette, { meta } from "@games/roulette";        // or a relative path to src/index.js
+import Roulette, { meta } from "gamble";        // or a relative path to src/index.js
 
 <div style={{ width: "100%", height: "100vh" }}>
   <Roulette
@@ -29,7 +29,7 @@ Other props: `currency` ("$"), `chipValues` ([1,5,25,100]), `spinMs` (4200), `rn
 
 ## Engine (no React)
 
-`import { drawPocket, settle, payoutFor, addBet, targetRotation } from "@games/roulette/engine"`
+`import { drawPocket, settle, payoutFor, addBet, targetRotation } from "gamble/engine"`
 
 ## Dev
 

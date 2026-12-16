@@ -1,5 +1,5 @@
 {
-  "name": "@games/roulette",
+  "name": "gamble",
   "version": "1.0.0",
   "description": "Drop-in European roulette game module (React).",
   "type": "module",
