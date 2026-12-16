@@ -2,10 +2,18 @@
 
 Drop-in European roulette ("Table Stakes") as a React module. Fills its parent container.
 
+## Install
+
+```bash
+npm install github:Greiye/Gamble
+```
+
+Ships prebuilt ESM in `dist/` (built by Vite on install via `prepare`). Needs `react` in the host app.
+
 ## Use
 
 ```jsx
-import Roulette, { meta } from "gamble";        // or a relative path to src/index.js
+import Roulette, { meta } from "gamble";
 
 <div style={{ width: "100%", height: "100vh" }}>
   <Roulette
@@ -31,10 +39,11 @@ Other props: `currency` ("$"), `chipValues` ([1,5,25,100]), `spinMs` (4200), `rn
 
 `import { drawPocket, settle, payoutFor, addBet, targetRotation } from "gamble/engine"`
 
-## Dev
+## Dev (Vite)
 
-```
+```bash
 npm install
-npm test            # engine tests: EV = -1/37 for every bet type, wheel alignment, settlement
-npm run build:demo  # then open demo/index.html (?ms=400 for fast spins)
+npm run dev     # demo app at http://localhost:5173 (?ms=400 for fast spins)
+npm run build   # library build -> dist/index.js, dist/engine.js (React external)
+npm test        # engine tests: EV = -1/37 for every bet type, wheel alignment, settlement
 ```

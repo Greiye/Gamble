@@ -3,22 +3,32 @@
   "version": "1.0.0",
   "description": "Drop-in European roulette game module (React).",
   "type": "module",
-  "main": "src/index.js",
+  "main": "dist/index.js",
   "exports": {
-    ".": "./src/index.js",
-    "./engine": "./src/engine.js"
+    ".": "./dist/index.js",
+    "./engine": "./dist/engine.js",
+    "./src/*": "./src/*"
   },
-  "files": ["src"],
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "test": "node --test test/*.test.js",
-    "build:demo": "esbuild demo/main.jsx --bundle --outfile=demo/bundle.js --jsx=automatic --loader:.js=jsx"
+    "prepare": "vite build"
   },
   "peerDependencies": {
     "react": ">=17"
   },
   "devDependencies": {
-    "esbuild": "^0.24.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  }
+    "react-dom": "^18.3.1",
+    "vite": "^8.4.4"
+  },
+  "module": "dist/index.js",
+  "sideEffects": false
 }
